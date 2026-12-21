@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- v1.0.0 | 21 dec 2026 -->
+<!-- v1.0.1 | 21 dec 2026 -->
 <html lang="nl">
 <head>
 <meta charset="utf-8">
@@ -7,7 +7,7 @@
 <title>Quiz onlinefraude, herken de valstrik | Cybercrimeinfo</title>
 <meta name="description" content="Twaalf vragen over zes vormen van onlinefraude, van de valse bankmedewerker tot zoekmachinefraude. Herken de valstrik en leer de juiste reflex.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://cybercrimeinfo.github.io/quiz-onlinefraude/">
+<link rel="canonical" href="https://www.ccinfo.nl/menu-onderwijs-ontwikkeling/leerplek/quiz-onlinefraude">
 <style>
 :root{--bg:#0a0e17;--surface:#111827;--hover:#1a2234;--border:#334155;--accent:#f59e0b;--good:#10b981;--bad:#f87171;--text:#e2e8f0;--dim:#a8b4c5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -325,7 +325,7 @@ function kies(v,j,knoppen,u){if(knoppen[0].getAttribute('aria-disabled'))return;
  const delen=[];v.b.forEach(([n,h],i)=>{const a=el('a','',n);a.href=h;a.target='_blank';a.rel='noopener';if(i)delen.push(i===v.b.length-1?' en ':', ');delen.push(a)});u.append(el('strong','',ok?'Goed. ':'Niet goed, het is '+'ABCD'[v.c]+'. '),v.u+' Lees meer bij ',...delen,'.');u.hidden=false;stand();
  if(gedaan===vragen.length)klaar()}
 function klaar(){$('eindstand').textContent=goed+' van '+vragen.length;$('tekst').textContent=goed===vragen.length?'Alles goed. Knap gedaan.':goed>=vragen.length*.6?'Mooi resultaat. Lees de uitleg bij de vragen die niet goed waren.':'Lees de uitleg rustig door en probeer het nog eens.';$('einde').hidden=false;
- const tekst='Ik had '+goed+' van de '+vragen.length+' goed bij de quiz Onlinefraude, herken de valstrik, van Cybercrimeinfo. Hoeveel haal jij?',url='https://cybercrimeinfo.github.io/quiz-onlinefraude/?utm_source=deelknop&utm_medium=social&utm_campaign=quiz-onlinefraude';
+ const tekst='Ik had '+goed+' van de '+vragen.length+' goed bij de quiz Onlinefraude, herken de valstrik, van Cybercrimeinfo. Hoeveel haal jij?',url='https://www.ccinfo.nl/menu-onderwijs-ontwikkeling/leerplek/quiz-onlinefraude?utm_source=deelknop&utm_medium=social&utm_campaign=quiz-onlinefraude';
  $('whatsapp').href='https://wa.me/?text='+encodeURIComponent(tekst+' '+url);$('deelmelding').textContent='';$('deeltekst').hidden=true;
  $('deel').onclick=async()=>{try{if(navigator.share){await navigator.share({text:tekst,url});return}await navigator.clipboard.writeText(tekst+' '+url);$('deeltekst').hidden=true;$('deelmelding').textContent='Gekopieerd. Plak het in een bericht.'}catch(e){if(e&&e.name==='AbortError')return;const d=$('deeltekst');d.value=tekst+' '+url;d.hidden=false;d.focus();d.select();$('deelmelding').textContent='Kopieer deze tekst en plak hem in een bericht.'}}}
 $('opnieuw').onclick=()=>{start();document.querySelector('header').scrollIntoView();document.querySelector('.option').focus({preventScroll:true})};
