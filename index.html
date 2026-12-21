@@ -1,0 +1,338 @@
+<!doctype html>
+<!-- v1.0.0 | 21 dec 2026 -->
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quiz onlinefraude, herken de valstrik | Cybercrimeinfo</title>
+<meta name="description" content="Twaalf vragen over zes vormen van onlinefraude, van de valse bankmedewerker tot zoekmachinefraude. Herken de valstrik en leer de juiste reflex.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cybercrimeinfo.github.io/quiz-onlinefraude/">
+<style>
+:root{--bg:#0a0e17;--surface:#111827;--hover:#1a2234;--border:#334155;--accent:#f59e0b;--good:#10b981;--bad:#f87171;--text:#e2e8f0;--dim:#a8b4c5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+.container{margin:auto;max-width:800px;padding:2rem 1.5rem}
+header{text-align:center;border-bottom:1px solid var(--border);margin-bottom:1.5rem;padding-bottom:1.5rem}
+h1{color:var(--accent);font-size:2rem;line-height:1.25}header p{color:var(--dim);margin-top:.6rem}
+.stand{text-align:center;color:var(--dim);margin-bottom:1.25rem}.stand b{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:1.25rem;padding:1.6rem}
+.number{color:var(--dim);font-size:.85rem}.thema{color:var(--accent);font-size:.85rem;font-weight:600}.hulp{text-align:left;margin-top:1.5rem;padding:1rem;border-radius:8px;background:var(--hover)}h2{font-size:1.1rem;margin:.4rem 0 1.1rem}
+.options{display:grid;gap:.6rem}
+.option{width:100%;min-height:48px;text-align:left;font:inherit;display:flex;gap:.8rem;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);cursor:pointer;padding:.75rem 1rem}
+.option:hover:not([aria-disabled=true]){background:var(--hover);border-color:var(--accent)}
+.option:focus-visible,.knop:focus-visible,a:focus-visible{outline:3px solid #7dd3fc;outline-offset:3px}
+.option[aria-disabled=true]{cursor:default;color:var(--dim)}
+.letter{flex-shrink:0;width:26px;height:26px;border:1px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem}
+.option.goed{border-color:var(--good);color:var(--text)}.option.goed .letter{background:var(--good);color:var(--bg)}
+.option.fout{border-color:var(--bad);color:var(--text)}.option.fout .letter{background:var(--bad);color:var(--bg)}
+.uitleg{margin-top:1rem;padding:.9rem 1rem;border-radius:8px;background:var(--hover)}.uitleg[hidden],.einde[hidden]{display:none}
+.uitleg a,footer a{color:var(--accent)}
+.einde{background:var(--surface);border:1px solid var(--accent);border-radius:12px;padding:2rem 1.5rem;text-align:center}
+.cijfer{color:var(--accent);font-size:2.6rem;font-weight:700}
+.knop{display:inline-block;background:var(--accent);color:var(--bg);border:0;border-radius:8px;cursor:pointer;font:inherit;font-weight:600;padding:.8rem 1.5rem;margin:1rem .4rem 0;text-decoration:none}
+.knop.licht{background:transparent;color:var(--text);border:1px solid var(--accent)}.verder{margin-top:1.8rem}#deelmelding{min-height:1.6em;margin-top:.6rem}#deeltekst{width:100%;margin-top:.6rem;padding:.8rem;font:inherit;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px}
+footer{color:var(--dim);font-size:.85rem;margin-top:2rem;text-align:center}
+@media(max-width:600px){.container{padding:1rem}.card{padding:1.1rem}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<main class="container">
+<header><h1>Onlinefraude, herken de valstrik</h1><p>Twaalf vragen over zes vormen van onlinefraude, van de valse bankmedewerker tot zoekmachinefraude. Bij elke vorm een vraag over de valstrik en een over de juiste reflex. Je hoeft je niet aan te melden en we bewaren je antwoorden niet.</p></header>
+<p class="stand" aria-live="polite">Beantwoord <b id="gedaan">0</b> van <b id="totaal"></b>, goed <b id="goed">0</b></p>
+<noscript><p>Voor deze quiz moet JavaScript aanstaan.</p></noscript>
+<section id="quiz"></section>
+<section class="einde" id="einde" tabindex="-1" hidden><h2>Je bent klaar</h2><p class="cijfer" id="eindstand"></p><p id="tekst"></p>
+<div class="hulp"><p><strong>Twijfel je, of ben je erin getrapt?</strong></p><p>In Nederland bel je je bank en de Fraudehelpdesk op 088 786 73 72. In België bel je Fraudstop op 078 170 170, dag en nacht bereikbaar. Fraudstop belt zelf nooit, word je gebeld uit naam van Fraudstop, hang dan op. Doe ook aangifte bij de politie. Schaam je niet, de schuld ligt bij de oplichter.</p></div>
+<p><strong>Daag iemand uit met je score</strong></p>
+<button class="knop" type="button" id="deel">Deel je score</button>
+<a class="knop" id="whatsapp" target="_blank" rel="noopener" href="https://wa.me/">Deel via WhatsApp</a>
+<p id="deelmelding" role="status"></p>
+<textarea id="deeltekst" readonly rows="3" aria-label="Tekst om te delen" hidden></textarea>
+<p class="verder">Verder spelen?</p>
+<a class="knop licht" target="_top" href="https://www.ccinfo.nl/menu-onderwijs-ontwikkeling/leerplek/quiz-herken-jij-de-oplichter">Quiz Herken jij de oplichter</a>
+<button class="knop licht" type="button" id="opnieuw">Opnieuw spelen</button>
+<a class="knop licht" id="weekquiz" target="_top" href="https://www.ccinfo.nl/menu-onderwijs-ontwikkeling/leerplek/quiz-50-2026">Naar de quiz van de week</a></section>
+<footer>Quiz van <a target="_top" href="https://www.ccinfo.nl">Cybercrimeinfo</a></footer>
+</main>
+<script>
+const vragen=[
+ {
+  "t": "De valse bankmedewerker, de valstrik",
+  "q": "Een beller van je bank noemt je saldo en een betaling van gisteren. Bewijst dat dat het echt je bank is?",
+  "o": [
+   "Ja, alleen je bank kent die gegevens",
+   "Ja, als hij ook je volledige naam weet",
+   "Nee, maar alleen bij een verborgen nummer",
+   "Nee, die gegevens kunnen uit phishing komen"
+  ],
+  "c": 3,
+  "u": "Oplichters winnen je vertrouwen met gegevens die ze eerder buitmaakten, bijvoorbeeld via een phishingbericht, een schadelijk programma of een datalek bij een bedrijf. Dat iemand je saldo kent, zegt dus niets. Hang op en bel zelf je bank.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/kluisrekeningfraude"
+   ],
+   [
+    "Fraudehelpdesk",
+    "https://www.fraudehelpdesk.nl/fraude/ik-ben-gebeld-door-mijn-bank/"
+   ]
+  ]
+ },
+ {
+  "t": "De valse bankmedewerker, de juiste reflex",
+  "q": "Een beller van je bank vraagt je om je persoonlijke bankcodes, voor de zekerheid. Welke uitspraak klopt?",
+  "o": [
+   "Dat mag, als er verdachte betalingen zijn",
+   "Je bank vraagt nooit om je persoonlijke codes",
+   "Dat mag, als je de beller zelf herkent",
+   "Je bank vraagt codes alleen via WhatsApp"
+  ],
+  "c": 1,
+  "u": "Je codes voor digitaal bankieren zijn even geheim als de code van je bankkaart. Je bank vraagt ze nooit via telefoon, mail, sms of sociale media. Vraagt een beller er toch om, haak dan meteen in.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/kluisrekeningfraude"
+   ],
+   [
+    "Fraudehelpdesk",
+    "https://www.fraudehelpdesk.nl/fraude/ik-ben-gebeld-door-mijn-bank/"
+   ]
+  ]
+ },
+ {
+  "t": "Beleggingsfraude, de valstrik",
+  "q": "Je wordt ongevraagd gebeld over een belegging. Je eerste inleg levert meteen winst op. Wat is hier aan de hand?",
+  "o": [
+   "De winst moet je overhalen om meer in te leggen",
+   "De winst bewijst dat het platform betrouwbaar is",
+   "Je hebt een kans die alleen vandaag geldt",
+   "Je bent gebeld door een erkende beleggingsbank"
+  ],
+  "c": 0,
+  "u": "Oplichters zorgen ervoor dat je eerste belegging winst lijkt op te leveren, soms met nepgrafieken. Zo winnen ze je vertrouwen. Pas als je je geld terugvraagt, blijkt dat niet te kunnen. In Nederland kun je in het register van de AFM nagaan of een aanbieder een vergunning heeft.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/beleggingsfraude"
+   ],
+   [
+    "Fraudehelpdesk",
+    "https://www.fraudehelpdesk.nl/fraude/ik-ben-gebeld-met-een-beleggingsvoorstel/"
+   ]
+  ]
+ },
+ {
+  "t": "Beleggingsfraude, de juiste reflex",
+  "q": "Je verloor eerder geld aan beleggingsfraude. Nu belt een advocaat die je geld kan terughalen, als je eerst een vergoeding betaalt. Wat is dit?",
+  "o": [
+   "Een gewone dienst van de politie",
+   "Een tweede oplichting, recoveryfraude",
+   "Een wettelijke schadevergoeding",
+   "Een verzekering tegen fraude"
+  ],
+  "c": 1,
+  "u": "Bij recoveryfraude bellen oplichters eerdere slachtoffers op en bieden ze hulp aan, tegen betaling vooraf. Je ziet je geld niet terug en verliest ook de vergoeding. Moet je eerst betalen voordat iemand iets doet, dan is het nep. Zoek zelf hulp en reageer niet op hulp waar je niet om vroeg.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/beleggingsfraude"
+   ],
+   [
+    "Fraudehelpdesk",
+    "https://www.fraudehelpdesk.nl/fraude/ik-ben-fraudeslachtoffer-en-krijg-ongevraagd-hulp/"
+   ]
+  ]
+ },
+ {
+  "t": "Kluisrekeningfraude, de veilige rekening, de valstrik",
+  "q": "Waar komt je geld terecht als je het overschrijft naar de zogenaamde veilige rekening?",
+  "o": [
+   "Op een aparte spaarrekening van je bank",
+   "Op een rekening die de politie bewaakt",
+   "Bij een geldezel en daarna bij de oplichters",
+   "Op een geblokkeerde rekening bij de bank"
+  ],
+  "c": 2,
+  "u": "Een veilige rekening of kluisrekening bestaat niet. Het geld komt op de rekening van een geldezel en wordt daarna doorgesluisd naar de oplichters.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/kluisrekeningfraude"
+   ]
+  ]
+ },
+ {
+  "t": "Kluisrekeningfraude, de veilige rekening, de juiste reflex",
+  "q": "Kluisrekeningfraude begint vaak al vóór het telefoontje. Hoe?",
+  "o": [
+   "Met een brief van je bank in de bus",
+   "Met een bericht met een link naar een nepsite",
+   "Met een bezoek van een bankmedewerker aan huis",
+   "Met een storing in je bankapp na een update"
+  ],
+  "c": 1,
+  "u": "Eerst komt er een phishingbericht via mail, sms, WhatsApp of sociale media, met een link naar een valse website waar je je codes invult. Daarna bellen de oplichters als bankmedewerker. Ga dus nooit via een link naar je bank, typ zelf het adres of open zelf je bankapp. In een onderzoek van Indiville voor Febelfin, begin 2026 bij 2.132 Belgen van 16 tot 79 jaar, had 64 procent nog nooit van deze fraudevorm gehoord.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/kluisrekeningfraude"
+   ],
+   [
+    "Febelfin, Fraude verandert, jouw reflex maakt het verschil (2026)",
+    "https://febelfin.be/nl/publicaties/2026/fraude-verandert-jouw-reflex-maakt-het-verschil"
+   ]
+  ]
+ },
+ {
+  "t": "Hulpvraagfraude, de valstrik",
+  "q": "Je zus vraagt via haar bekende nummer dringend om geld. Kan dat toch een oplichter zijn?",
+  "o": [
+   "Ja, oplichters kunnen een bekend nummer overnemen",
+   "Nee, een bekend nummer kun je niet nabootsen",
+   "Nee, alleen onbekende nummers zijn verdacht",
+   "Ja, maar alleen als het bericht taalfouten heeft"
+  ],
+  "c": 0,
+  "u": "Vaak sturen oplichters een bericht vanaf een nieuw nummer, maar soms nemen ze het bestaande nummer of e-mailadres van een dierbare over. Een bekend nummer of een foto is dus geen bewijs. Controleer altijd voordat je betaalt.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/hulpvraagfraude"
+   ]
+  ]
+ },
+ {
+  "t": "Hulpvraagfraude, de juiste reflex",
+  "q": "Je dierbare heeft steeds een reden waarom bellen nu niet lukt. Wanneer betaal je?",
+  "o": [
+   "Pas als je diegene hebt gesproken en herkend",
+   "Als je een spraakbericht hebt ontvangen",
+   "Als het bedrag onder de 250 euro blijft",
+   "Als het verzoek via een betaallink komt"
+  ],
+  "c": 0,
+  "u": "Betaal pas nadat je je dierbare persoonlijk hebt gesproken en herkend. Een telefoon in het water of een stiltecoupé zijn bekende smoesjes. Bel zelf het nummer uit je contacten of stel een vraag die alleen jullie kunnen beantwoorden. Febelfin wijst ook op de controle van de naam van de ontvanger bij een overschrijving. Klopt de naam niet, stop dan en controleer eerst.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/hulpvraagfraude"
+   ],
+   [
+    "Fraudehelpdesk",
+    "https://www.fraudehelpdesk.nl/fraude/ik-krijg-een-whatsapp-bericht-van-een-bekende/"
+   ],
+   [
+    "Febelfin, Fraude verandert, jouw reflex maakt het verschil (2026)",
+    "https://febelfin.be/nl/publicaties/2026/fraude-verandert-jouw-reflex-maakt-het-verschil"
+   ]
+  ]
+ },
+ {
+  "t": "De valse technische ondersteuning, de valstrik",
+  "q": "Je wordt gebeld door een medewerker van Microsoft. Hij heeft een ernstig probleem op je computer gevonden. Wat weet je over zo'n telefoontje?",
+  "o": [
+   "Microsoft belt klanten bij elk virus zelf op",
+   "Een beller met een Nederlands nummer is echt",
+   "Een helpdesk belt je nooit uit zichzelf",
+   "Na een update mag je de beller vertrouwen"
+  ],
+  "c": 2,
+  "u": "Helpdeskmedewerkers bellen niet uit zichzelf. De oplichters willen dat je een programma installeert, zodat ze je computer kunnen overnemen en bij je bankrekening kunnen. Hang meteen op en laat ze niet uitpraten.",
+  "b": [
+   [
+    "Fraudehelpdesk",
+    "https://www.fraudehelpdesk.nl/fraude/ik-heb-contact-gehad-met-een-helpdesk/"
+   ],
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/computer-helpdesk-fraude"
+   ]
+  ]
+ },
+ {
+  "t": "De valse technische ondersteuning, de juiste reflex",
+  "q": "Je hebt de valse helpdesk toch laten meekijken op je computer. Wat doe je meteen?",
+  "o": [
+   "Verder werken, het programma doet niets meer",
+   "De beller terugbellen en vragen te stoppen",
+   "Alleen een virusscan draaien en afwachten",
+   "Internet uit, bank bellen, wachtwoorden wijzigen"
+  ],
+  "c": 3,
+  "u": "Verbreek de internetverbinding of zet de computer uit. Neem direct contact op met je bank en met de politie. Wijzig je wachtwoorden vanaf een ander apparaat. In België kun je via Fraudstop op 078 170 170 dag en nacht je digitale bankdiensten laten blokkeren.",
+  "b": [
+   [
+    "Fraudehelpdesk",
+    "https://www.fraudehelpdesk.nl/fraude/ik-heb-contact-gehad-met-een-helpdesk/"
+   ],
+   [
+    "Febelfin, Fraudstop",
+    "https://febelfin.be/nl/pers/fraude-veiligheid/fraudstop-een-centraal-telefoonnummer-voor-wie-online-fraude-vermoedt"
+   ]
+  ]
+ },
+ {
+  "t": "Zoekmachinefraude, de valstrik",
+  "q": "Je zoekt de website van je bank via een zoekmachine. Waar zit de valstrik?",
+  "o": [
+   "Zoekmachines tonen nooit echte bankwebsites",
+   "Je bank rekent dan extra kosten aan",
+   "Een resultaat kan een valse bankwebsite zijn",
+   "Je wachtwoord verloopt na een zoekopdracht"
+  ],
+  "c": 2,
+  "u": "Tussen de zoekresultaten kan een valse link naar een nagemaakte bankwebsite staan. Vul je daar je gegevens en code in, dan krijgen oplichters toegang tot je rekening.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/zoekmachinefraude"
+   ]
+  ]
+ },
+ {
+  "t": "Zoekmachinefraude, de juiste reflex",
+  "q": "Banken en het Centrum voor Cybersecurity België laten valse banksites uit zoekmachines weghalen. Ben je dan veilig als je je bank toch via een zoekmachine zoekt?",
+  "o": [
+   "Ja, valse sites worden altijd meteen gewist",
+   "Nee, alleen betaalde advertenties zijn vals",
+   "Ja, als het resultaat helemaal bovenaan staat",
+   "Nee, morgen kan er een nieuwe valse site staan"
+  ],
+  "c": 3,
+  "u": "Banken en het Centrum voor Cybersecurity België laten valse links zo snel mogelijk weghalen, maar morgen kan er een nieuwe staan. Een logo zegt niets, dat voegen oplichters gemakkelijk toe. Ga dus nooit via een link of zoekresultaat naar je bank. Typ zelf het adres of open zelf je bankapp.",
+  "b": [
+   [
+    "Febelfin",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/zoekmachinefraude"
+   ],
+   [
+    "Febelfin, kluisrekeningfraude",
+    "https://febelfin.be/nl/themas/fraude-veiligheid/online-fraudevormen/kluisrekeningfraude"
+   ]
+  ]
+ }
+];
+const $=id=>document.getElementById(id);let gedaan,goed;
+function el(t,k,tekst){const e=document.createElement(t);if(k)e.className=k;if(tekst!==undefined)e.textContent=tekst;return e}
+function stand(){$('gedaan').textContent=gedaan;$('goed').textContent=goed}
+function start(){gedaan=goed=0;stand();$('totaal').textContent=vragen.length;$('einde').hidden=true;$('quiz').replaceChildren(...vragen.map((v,i)=>{
+ const k=el('article','card'),opt=el('div','options'),u=el('div','uitleg');u.hidden=true;u.setAttribute('role','status');
+ const knoppen=v.o.map((o,j)=>{const b=el('button','option');b.type='button';b.append(el('span','letter','ABCD'[j]),el('span','',o));b.onclick=()=>kies(v,j,knoppen,u);return b});
+ opt.append(...knoppen);k.append(el('div','number','Vraag '+(i+1)+' van '+vragen.length),el('div','thema',v.t),el('h2','',v.q),opt,u);return k}))}
+function kies(v,j,knoppen,u){if(knoppen[0].getAttribute('aria-disabled'))return;const ok=j===v.c;gedaan++;if(ok)goed++;knoppen.forEach((b,n)=>{b.setAttribute('aria-disabled','true');if(n===v.c)b.classList.add('goed');else if(n===j)b.classList.add('fout')});
+ const delen=[];v.b.forEach(([n,h],i)=>{const a=el('a','',n);a.href=h;a.target='_blank';a.rel='noopener';if(i)delen.push(i===v.b.length-1?' en ':', ');delen.push(a)});u.append(el('strong','',ok?'Goed. ':'Niet goed, het is '+'ABCD'[v.c]+'. '),v.u+' Lees meer bij ',...delen,'.');u.hidden=false;stand();
+ if(gedaan===vragen.length)klaar()}
+function klaar(){$('eindstand').textContent=goed+' van '+vragen.length;$('tekst').textContent=goed===vragen.length?'Alles goed. Knap gedaan.':goed>=vragen.length*.6?'Mooi resultaat. Lees de uitleg bij de vragen die niet goed waren.':'Lees de uitleg rustig door en probeer het nog eens.';$('einde').hidden=false;
+ const tekst='Ik had '+goed+' van de '+vragen.length+' goed bij de quiz Onlinefraude, herken de valstrik, van Cybercrimeinfo. Hoeveel haal jij?',url='https://cybercrimeinfo.github.io/quiz-onlinefraude/?utm_source=deelknop&utm_medium=social&utm_campaign=quiz-onlinefraude';
+ $('whatsapp').href='https://wa.me/?text='+encodeURIComponent(tekst+' '+url);$('deelmelding').textContent='';$('deeltekst').hidden=true;
+ $('deel').onclick=async()=>{try{if(navigator.share){await navigator.share({text:tekst,url});return}await navigator.clipboard.writeText(tekst+' '+url);$('deeltekst').hidden=true;$('deelmelding').textContent='Gekopieerd. Plak het in een bericht.'}catch(e){if(e&&e.name==='AbortError')return;const d=$('deeltekst');d.value=tekst+' '+url;d.hidden=false;d.focus();d.select();$('deelmelding').textContent='Kopieer deze tekst en plak hem in een bericht.'}}}
+$('opnieuw').onclick=()=>{start();document.querySelector('header').scrollIntoView();document.querySelector('.option').focus({preventScroll:true})};
+/* De weekquiz verschijnt op zondag. Daarom wijst de link naar de week van zeven dagen geleden, die staat dan zeker online. */
+function weekquiz(nu){const d=new Date(Date.UTC(nu.getFullYear(),nu.getMonth(),nu.getDate()-7));d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));const j=d.getUTCFullYear();const w=Math.ceil(((d-Date.UTC(j,0,1))/864e5+1)/7);return 'https://www.ccinfo.nl/menu-onderwijs-ontwikkeling/leerplek/quiz-'+String(w).padStart(2,'0')+'-'+j}
+$('weekquiz').href=weekquiz(new Date());start();
+/* Geeft alleen de eigen hoogte door aan de pagina waarin de quiz staat, geen antwoorden of score. */
+if(window.parent!==window)new ResizeObserver(()=>parent.postMessage({cciQuizHoogte:Math.ceil(document.querySelector('main').getBoundingClientRect().height)},'*')).observe(document.querySelector('main'));
+</script>
+</body></html>
